@@ -1,6 +1,8 @@
 # Ontology text-to-SQL bench: NVIDIA Auto Ontology vs ValuePulse
 
-Video (2:22): see the [latest release](https://github.com/ygudeta/ontology-sql-bench/releases/latest).
+[![Video: both ontology graphs and the same question side by side, then the results (2:22)](docs/preview.png)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)
+
+**▶ [Watch the video (2:22, MP4)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)**: both tools' ontology graphs, the same question asked in each at the same moment, then the numbers.
 
 Two open-source tools that build an ontology over a database and answer questions with SQL, run on the same BIRD
 questions, the same Postgres copies of the databases and the same model (Claude Haiku 5.5). Every question ID, the SQL
@@ -52,7 +54,7 @@ The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal
   - All model calls go to Claude Haiku 5.5 through a small OpenAI-compatible gateway (`harness/gateway.py`), which also logs token usage.
   - Embeddings and reranking use local `bge-base-en-v1.5` / `bge-reranker-base`, not NVIDIA's hosted Nemotron models.
   - `SEMANTIC_COMPILATION_ENABLED=false`.
-- **ValuePulse**: `ygudeta/valuepulse.ai` (Apache-2.0), run locally. The engine measured here is in [PR #6](https://github.com/ygudeta/valuepulse.ai/pull/6) (on top of [#5](https://github.com/ygudeta/valuepulse.ai/pull/5)).
+- **ValuePulse**: `ygudeta/valuepulse.ai` (Apache-2.0), run locally. The engine measured here is on `main` (merged in [#5](https://github.com/ygudeta/valuepulse.ai/pull/5) and [#6](https://github.com/ygudeta/valuepulse.ai/pull/6)).
   - Each database is a "360" data product; ValuePulse builds its ontology automatically.
   - Every AI component is routed to Claude Haiku 5.5, with Anthropic effort set to `medium`.
   - Token usage is read from its own AI usage records, with cache reads and writes priced separately.
@@ -69,6 +71,7 @@ The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal
 
 ## Caveats
 
+- During the final ValuePulse Mini-Dev run, its local login token expired at question 343: 126 questions failed before reaching the engine (HTTP 401) and were rerun with a fresh token. No answer was rerun for any other reason.
 - One run per setup on Mini-Dev. Repeat runs of the same setup elsewhere in this study moved 2–5 points.
 - ValuePulse's engine was improved using failures on other BIRD dev questions. 127 Mini-Dev questions overlap that set; Mini-Dev itself was run only after the changes.
 - Latency depends on the API's load at the time. ValuePulse's time also includes choosing a chart and saving the thread.
