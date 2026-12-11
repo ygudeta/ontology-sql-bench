@@ -1,8 +1,8 @@
 # Ontology text-to-SQL bench: NVIDIA Auto Ontology vs ValuePulse
 
-[![Video: both ontology graphs and the same question side by side, then the results (2:22)](docs/preview.png)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)
+[![Both ontology graphs and the same question side by side in real time, then the results](docs/demo.gif)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)
 
-**▶ [Watch the video (2:22, MP4)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)**: both tools' ontology graphs, the same question asked in each at the same moment, then the numbers.
+**▶ [Download the full video (2:22, MP4)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)**: both tools' ontology graphs, the same question asked in each at the same moment, then the numbers.
 
 Two open-source tools, [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology) and [ValuePulse](https://github.com/ygudeta/valuepulse.ai), that build an ontology over a database and answer questions with SQL, run on the same BIRD
 questions, the same Postgres copies of the databases and the same model (Claude Haiku 5.5). Every question ID, the SQL
