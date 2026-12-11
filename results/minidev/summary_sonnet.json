@@ -1,0 +1,56 @@
+{
+ "n": 469,
+ "model": "Claude Sonnet 5.5",
+ "set": "BIRD Mini-Dev (original, 2025-07-04 archive), all databases except california_schools",
+ "vp": {
+  "ex": 60.6,
+  "simple": 77.1,
+  "moderate": 56.7,
+  "challenging": 45.8,
+  "median_s": 4.3,
+  "errors": 0,
+  "sql": {
+   "calls": 1824,
+   "inp": 1002705,
+   "out": 364407,
+   "cache_read": 9243411,
+   "cache_write": 415848,
+   "cost": 8.54
+  },
+  "all": {
+   "calls": 2541,
+   "inp": 2070982,
+   "out": 457561,
+   "cache_read": 9243411,
+   "cache_write": 415848,
+   "cost": 11.61
+  }
+ },
+ "ao": {
+  "ex": 62.5,
+  "simple": 81.4,
+  "moderate": 54.9,
+  "challenging": 53.1,
+  "median_s": 4.0,
+  "errors": 0,
+  "all": {
+   "calls": 1947,
+   "inp": 6887524,
+   "out": 251760,
+   "cache_read": 0,
+   "cost": 16.29
+  }
+ },
+ "counts": {
+  "simple": 140,
+  "moderate": 233,
+  "challenging": 96
+ },
+ "paired": {
+  "diff": -1.9,
+  "lo": -4.7,
+  "hi": 0.9,
+  "only_vp": 17,
+  "only_ao": 26
+ }
+}

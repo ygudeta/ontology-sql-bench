@@ -1,0 +1,56 @@
+{
+ "n": 469,
+ "model": "gpt-6-luna",
+ "set": "BIRD Mini-Dev (original, 2025-07-04 archive), all databases except california_schools",
+ "vp": {
+  "ex": 66.5,
+  "simple": 80.0,
+  "moderate": 62.2,
+  "challenging": 57.3,
+  "median_s": 5.2,
+  "errors": 0,
+  "sql": {
+   "calls": 2291,
+   "inp": 9659690,
+   "out": 212321,
+   "cache_read": 16271,
+   "cache_write": 0,
+   "cost": 1.07
+  },
+  "all": {
+   "calls": 3155,
+   "inp": 10416317,
+   "out": 261830,
+   "cache_read": 18937,
+   "cache_write": 0,
+   "cost": 1.17
+  }
+ },
+ "ao": {
+  "ex": 58.8,
+  "simple": 68.6,
+  "moderate": 56.2,
+  "challenging": 51.0,
+  "median_s": 4.3,
+  "errors": 0,
+  "all": {
+   "calls": 1751,
+   "inp": 4617357,
+   "out": 108580,
+   "cache_read": 3378654,
+   "cost": 0.21
+  }
+ },
+ "counts": {
+  "simple": 140,
+  "moderate": 233,
+  "challenging": 96
+ },
+ "paired": {
+  "diff": 7.7,
+  "lo": 4.3,
+  "hi": 11.1,
+  "only_vp": 54,
+  "only_ao": 18
+ }
+}

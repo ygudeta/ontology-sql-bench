@@ -2,13 +2,13 @@
 
 [![Both ontology graphs and the same question side by side in real time, then the results](docs/demo.gif)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)
 
-**▶ Videos:** [full (1:56)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4) · [narrated, with subtitles (2:14)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev-narrated.mp4) · [1-minute cut](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev-short.mp4): both tools' ontology graphs, the same question asked in each at the same moment, then the numbers.
+**▶ Videos:** [full (2:08)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4) · [narrated, with subtitles (2:42)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev-narrated.mp4) · [1-minute cut](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev-short.mp4): both tools' ontology graphs, the same question asked in each at the same moment, then the numbers.
 
 Two open-source tools, [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology) and [ValuePulse](https://github.com/ygudeta/valuepulse.ai), that build an ontology over a database and answer questions with SQL, run on the same BIRD
-questions, the same Postgres copies of the databases and the same model (Claude Haiku 5.5). Every question ID, the SQL
+questions, the same Postgres copies of the databases and the same model on both sides (Claude Haiku 5.5, gpt-6-luna and Claude Sonnet 5.5). Every question ID, the SQL
 each tool wrote, its score, its time and its token count are in `results/`.
 
-## Headline: BIRD Mini-Dev (original release), 469 questions
+## Headline: BIRD Mini-Dev (original release), 469 questions, Claude Haiku 5.5
 
 | | Exact match | Simple (140) | Moderate (233) | Challenging (96) | Median time | Cost for 469 |
 |---|---|---|---|---|---|---|
@@ -19,6 +19,16 @@ each tool wrote, its score, its time and its token count are in `results/`.
 - Times are medians per question to the full answer and depend on the API's load at the time. ValuePulse shows its table and SQL first and saves the thread in the background.
 - Mini-Dev is BIRD's 500-question evaluation set; this is the original release (Hugging Face `birdsql/bird_mini_dev`, `archive/bird_mini_dev_2025-07-04`). The 31 `california_schools` questions are left out: there is no ValuePulse product for that database yet.
 - Scoring is BIRD's official execution accuracy: the predicted SQL's rows, as a set, equal the reference SQL's rows. Reference rows come from BIRD's SQLite databases; predictions run on identical Postgres copies.
+
+## Across models: same 469 Mini-Dev questions, one run each
+
+| Model (every call in both tools) | Auto Ontology | ValuePulse | VP − AO, points (95% CI) | Median time AO · VP | Cost AO · VP |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5 | 57.6% | **63.3%** | +5.8 (+2.1 to +9.6) | 5.3 s · 7.3 s | $1.30 · $1.09 |
+| gpt-6-luna | 58.8% | **66.5%** | +7.7 (+4.3 to +11.1) | 4.3 s · 5.2 s | $0.21 · $1.17 |
+| Claude Sonnet 5.5 | **62.5%** | 60.6% | -1.9 (-4.7 to +0.9) | 4.0 s · 4.3 s | $16.29 · $11.61 |
+
+ValuePulse leads on the two small models. On Claude Sonnet 5.5 the difference is within noise, and Auto Ontology does better on challenging questions (53.1% vs 45.8%). ValuePulse's cost includes its chart, title and icon. Per-question results: `results/minidev/*_<model>.jsonl`, summaries: `summary_<model>.json`.
 
 ## Other question sets (all Claude Haiku 5.5 unless noted)
 
