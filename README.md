@@ -4,7 +4,7 @@
 
 **▶ [Watch the video (2:22, MP4)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)**: both tools' ontology graphs, the same question asked in each at the same moment, then the numbers.
 
-Two open-source tools that build an ontology over a database and answer questions with SQL, run on the same BIRD
+Two open-source tools, [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology) and [ValuePulse](https://github.com/ygudeta/valuepulse.ai), that build an ontology over a database and answer questions with SQL, run on the same BIRD
 questions, the same Postgres copies of the databases and the same model (Claude Haiku 5.5). Every question ID, the SQL
 each tool wrote, its score, its time and its token count are in `results/`.
 
@@ -50,11 +50,11 @@ The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal
 
 ## Setup
 
-- **Auto Ontology**: `NVIDIA/auto-ontology` at commit `9423010d103e55effff6603d09630af3b8ec5df2`, run locally with Docker Compose.
+- **Auto Ontology**: [https://github.com/NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) at commit [`9423010`](https://github.com/NVIDIA/auto-ontology/commit/9423010d103e55effff6603d09630af3b8ec5df2), run locally with Docker Compose.
   - All model calls go to Claude Haiku 5.5 through a small OpenAI-compatible gateway (`harness/gateway.py`), which also logs token usage.
   - Embeddings and reranking use local `bge-base-en-v1.5` / `bge-reranker-base`, not NVIDIA's hosted Nemotron models.
   - `SEMANTIC_COMPILATION_ENABLED=false`.
-- **ValuePulse**: `ygudeta/valuepulse.ai` (Apache-2.0), run locally. The engine measured here is on `main` (merged in [#5](https://github.com/ygudeta/valuepulse.ai/pull/5) and [#6](https://github.com/ygudeta/valuepulse.ai/pull/6)).
+- **ValuePulse**: [https://github.com/ygudeta/valuepulse.ai](https://github.com/ygudeta/valuepulse.ai) (Apache-2.0), run locally. The engine measured here is on `main` (merged in [#5](https://github.com/ygudeta/valuepulse.ai/pull/5) and [#6](https://github.com/ygudeta/valuepulse.ai/pull/6)).
   - Each database is a "360" data product; ValuePulse builds its ontology automatically.
   - Every AI component is routed to Claude Haiku 5.5, with Anthropic effort set to `medium`.
   - Token usage is read from its own AI usage records, with cache reads and writes priced separately.
@@ -81,5 +81,5 @@ The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal
 
 - Harness code: Apache-2.0.
 - BIRD questions and databases are not redistributed here: get them from BIRD (Mini-Dev on Hugging Face is CC BY-SA 4.0).
-- Auto Ontology: © NVIDIA, Apache-2.0.
-- ValuePulse: Apache-2.0.
+- Auto Ontology ([https://github.com/NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)): © NVIDIA, Apache-2.0.
+- ValuePulse ([https://github.com/ygudeta/valuepulse.ai](https://github.com/ygudeta/valuepulse.ai)): Apache-2.0.
