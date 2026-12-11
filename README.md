@@ -16,6 +16,7 @@ each tool wrote, its score, its time and its token count are in `results/`.
 | NVIDIA Auto Ontology | 57.6% | 67.1% | 54.9% | 50.0% | 5.3 s | $1.30 |
 
 - Same 469 questions, paired: ValuePulse **+4.3 points** (95% bootstrap CI +0.4 to +8.1). ValuePulse alone answered 51 questions correctly, Auto Ontology alone 31.
+- Times are medians per question and depend on the API's load at the time. ValuePulse's time also includes choosing a chart and saving the thread.
 - Mini-Dev is BIRD's 500-question evaluation set; this is the original release (Hugging Face `birdsql/bird_mini_dev`, `archive/bird_mini_dev_2025-07-04`). The 31 `california_schools` questions are left out: there is no ValuePulse product for that database yet.
 - Scoring is BIRD's official execution accuracy: the predicted SQL's rows, as a set, equal the reference SQL's rows. Reference rows come from BIRD's SQLite databases; predictions run on identical Postgres copies.
 
@@ -71,10 +72,9 @@ The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal
 
 ## Caveats
 
-- One run per setup on Mini-Dev. Repeat runs of the same setup elsewhere in this study moved 2–5 points.
-- ValuePulse's engine was improved using failures on other BIRD dev questions. 127 Mini-Dev questions overlap that set; Mini-Dev itself was run only after the changes.
-- Latency depends on the API's load at the time. ValuePulse's time also includes choosing a chart and saving the thread.
 - The author builds ValuePulse. Everything needed to check the numbers is in this repository.
+- One run per setup on Mini-Dev; repeat runs elsewhere in this study moved 2–5 points.
+- ValuePulse's engine was improved on other BIRD dev questions, 127 of which overlap Mini-Dev.
 
 ## Licenses
 
