@@ -71,7 +71,7 @@ The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal
 
 ## Caveats
 
-- During the final ValuePulse Mini-Dev run, its local login token expired at question 343: 126 questions failed before reaching the engine (HTTP 401) and were rerun with a fresh token. No answer was rerun for any other reason.
+- 126 ValuePulse questions were rerun after a local login error stopped them before they reached the engine; no answer was rerun for any other reason.
 - One run per setup on Mini-Dev. Repeat runs of the same setup elsewhere in this study moved 2–5 points.
 - ValuePulse's engine was improved using failures on other BIRD dev questions. 127 Mini-Dev questions overlap that set; Mini-Dev itself was run only after the changes.
 - Latency depends on the API's load at the time. ValuePulse's time also includes choosing a chart and saving the thread.
