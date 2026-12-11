@@ -1,0 +1,135 @@
+{
+ "n": 158,
+ "arms": {
+  "Auto Ontology \u00b7 haiku": {
+   "runs": 2,
+   "ex": 53.5,
+   "moderate": 51.6,
+   "challenging": 60.3,
+   "median_s": 5.3,
+   "cost_158": 0.43,
+   "cents_per_q": 0.27,
+   "in_tokens": 3414076,
+   "out_tokens": 177558
+  },
+  "ValuePulse \u00b7 haiku": {
+   "runs": 2,
+   "ex": 54.4,
+   "moderate": 52.4,
+   "challenging": 61.8,
+   "median_s": 11.1,
+   "cost_158": 0.65,
+   "cents_per_q": 0.41,
+   "in_tokens": 3330151,
+   "out_tokens": 631509
+  },
+  "Auto Ontology \u00b7 gpt-6-luna": {
+   "runs": 2,
+   "ex": 56.6,
+   "moderate": 56.0,
+   "challenging": 58.8,
+   "median_s": 4.1,
+   "cost_158": 0.17,
+   "cents_per_q": 0.11,
+   "in_tokens": 1563951,
+   "out_tokens": 37014
+  },
+  "ValuePulse \u00b7 gpt-6-luna": {
+   "runs": 2,
+   "ex": 50.6,
+   "moderate": 50.8,
+   "challenging": 50.0,
+   "median_s": 7.9,
+   "cost_158": 0.27,
+   "cents_per_q": 0.17,
+   "in_tokens": 2078803,
+   "out_tokens": 119218
+  },
+  "Auto Ontology \u00b7 sonnet": {
+   "runs": 1,
+   "ex": 62.7,
+   "moderate": 61.3,
+   "challenging": 67.6,
+   "median_s": 5.0,
+   "cost_158": 6.55,
+   "cents_per_q": 4.14,
+   "in_tokens": 2720167,
+   "out_tokens": 110868
+  },
+  "ValuePulse \u00b7 sonnet": {
+   "runs": 1,
+   "ex": 57.6,
+   "moderate": 56.5,
+   "challenging": 61.8,
+   "median_s": 9.1,
+   "cost_158": 10.0,
+   "cents_per_q": 6.33,
+   "in_tokens": 3254007,
+   "out_tokens": 349678
+  },
+  "Auto Ontology \u00b7 gpt-6.1-terra": {
+   "runs": 1,
+   "ex": 57.0,
+   "moderate": 56.5,
+   "challenging": 58.8,
+   "median_s": 8.3,
+   "cost_158": 1.96,
+   "cents_per_q": 1.24,
+   "in_tokens": 1766387,
+   "out_tokens": 38308
+  },
+  "ValuePulse \u00b7 gpt-6.1-terra": {
+   "runs": 1,
+   "ex": 50.0,
+   "moderate": 50.0,
+   "challenging": 50.0,
+   "median_s": 17.6,
+   "cost_158": 2.6,
+   "cents_per_q": 1.64,
+   "in_tokens": 2062437,
+   "out_tokens": 106983
+  }
+ },
+ "paired": {
+  "VP - AO \u00b7 haiku": [
+   0.9,
+   -4.4,
+   6.0
+  ],
+  "VP - AO \u00b7 gpt-6-luna": [
+   -6.0,
+   -10.8,
+   -1.6
+  ],
+  "VP - AO \u00b7 sonnet": [
+   -5.1,
+   -9.5,
+   -0.6
+  ],
+  "VP - AO \u00b7 gpt-6.1-terra": [
+   -7.0,
+   -11.4,
+   -2.5
+  ],
+  "Auto Ontology \u00b7 sonnet - haiku": [
+   9.2,
+   3.8,
+   14.9
+  ],
+  "Auto Ontology \u00b7 gpt-6.1-terra - gpt-6-luna": [
+   0.3,
+   -4.4,
+   5.1
+  ],
+  "ValuePulse \u00b7 sonnet - haiku": [
+   3.2,
+   -1.6,
+   7.9
+  ],
+  "ValuePulse \u00b7 gpt-6.1-terra - gpt-6-luna": [
+   -0.6,
+   -5.4,
+   4.1
+  ]
+ }
+}

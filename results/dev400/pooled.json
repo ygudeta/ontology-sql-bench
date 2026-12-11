@@ -1,0 +1,56 @@
+{
+ "aoH": {
+  "ex": 56.75,
+  "runs": [
+   55.8,
+   57.8
+  ],
+  "simple": 58.9,
+  "moderate": 51.6,
+  "challenging": 60.3,
+  "flips": 34
+ },
+ "vpH": {
+  "ex": 61.0,
+  "runs": [
+   62.0,
+   60.0
+  ],
+  "simple": 65.3,
+  "moderate": 52.4,
+  "challenging": 61.8,
+  "flips": 16
+ },
+ "aoL": {
+  "ex": 62.12,
+  "runs": [
+   64.5,
+   59.8
+  ],
+  "simple": 65.7,
+  "moderate": 56.0,
+  "challenging": 58.8,
+  "flips": 33
+ },
+ "vpL": {
+  "ex": 61.38,
+  "runs": [
+   61.0,
+   61.8
+  ],
+  "simple": 68.4,
+  "moderate": 50.8,
+  "challenging": 50.0,
+  "flips": 11
+ },
+ "ciH": [
+  4.2,
+  0.4,
+  8.0
+ ],
+ "ciL": [
+  -0.8,
+  -3.6,
+  2.1
+ ]
+}
