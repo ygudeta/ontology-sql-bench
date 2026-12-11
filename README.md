@@ -8,27 +8,42 @@ Two open-source tools, [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ont
 questions, the same Postgres copies of the databases and the same model on both sides (Claude Haiku 5.5, gpt-6-luna and Claude Sonnet 5.5). Every question ID, the SQL
 each tool wrote, its score, its time and its token count are in `results/`.
 
-## Headline: BIRD Mini-Dev (original release), 469 questions, Claude Haiku 5.5
+## Results: BIRD Mini-Dev (original release), 469 questions, three models
 
-| | Exact match | Simple (140) | Moderate (233) | Challenging (96) | Median time | Cost for 469 |
-|---|---|---|---|---|---|---|
-| **ValuePulse** | **63.3%** | 70.7% | 61.4% | 57.3% | 7.3 s | $0.84 (SQL + answer) · $1.09 with chart, title, icon |
-| NVIDIA Auto Ontology | 57.6% | 67.1% | 54.9% | 50.0% | 5.3 s | $1.30 |
+Each model ran once on both tools; within a run, every model call in both tools used that model.
 
-- Same 469 questions, paired: ValuePulse **+5.8 points** (95% bootstrap CI +2.1 to +9.6). ValuePulse alone answered 54 questions correctly, Auto Ontology alone 27.
-- Times are medians per question to the full answer and depend on the API's load at the time. ValuePulse shows its table and SQL first and saves the thread in the background.
-- Mini-Dev is BIRD's 500-question evaluation set; this is the original release (Hugging Face `birdsql/bird_mini_dev`, `archive/bird_mini_dev_2025-07-04`). The 31 `california_schools` questions are left out: there is no ValuePulse product for that database yet.
-- Scoring is BIRD's official execution accuracy: the predicted SQL's rows, as a set, equal the reference SQL's rows. Reference rows come from BIRD's SQLite databases; predictions run on identical Postgres copies.
+| Model | Auto Ontology | ValuePulse | ValuePulse − Auto Ontology, points (95% CI) | Only ValuePulse right · only Auto Ontology right |
+|---|---|---|---|---|
+| Claude Haiku 5.5 | 57.6% | **63.3%** | +5.8 (+2.1 to +9.6) | 54 · 27 |
+| gpt-6-luna | 58.8% | **66.5%** | +7.7 (+4.3 to +11.1) | 54 · 18 |
+| Claude Sonnet 5.5 | **62.5%** | 60.6% | -1.9 (-4.7 to +0.9) | 17 · 26 |
 
-## Across models: same 469 Mini-Dev questions, one run each
+- **The two small models (Claude Haiku 5.5, gpt-6-luna): ValuePulse is ahead**, by more than the run-to-run noise.
+- **Claude Sonnet 5.5: a tie.** The difference is within noise, and Auto Ontology does better on challenging questions.
+- **Bigger models help Auto Ontology more:** +4.9 points from Haiku to Sonnet, against −2.7 for ValuePulse.
 
-| Model (every call in both tools) | Auto Ontology | ValuePulse | VP − AO, points (95% CI) | Median time AO · VP | Cost AO · VP |
-|---|---|---|---|---|---|
-| Claude Haiku 5.5 | 57.6% | **63.3%** | +5.8 (+2.1 to +9.6) | 5.3 s · 7.3 s | $1.30 · $1.09 |
-| gpt-6-luna | 58.8% | **66.5%** | +7.7 (+4.3 to +11.1) | 4.3 s · 5.2 s | $0.21 · $1.17 |
-| Claude Sonnet 5.5 | **62.5%** | 60.6% | -1.9 (-4.7 to +0.9) | 4.0 s · 4.3 s | $16.29 · $11.61 |
+### By difficulty, speed and cost
 
-ValuePulse leads on the two small models. On Claude Sonnet 5.5 the difference is within noise, and Auto Ontology does better on challenging questions (53.1% vs 45.8%). ValuePulse's cost includes its chart, title and icon. Per-question results: `results/minidev/*_<model>.jsonl`, summaries: `summary_<model>.json`.
+| Model | Tool | Exact match | Simple (140) | Moderate (233) | Challenging (96) | Median time | Cost for 469 questions |
+|---|---|---|---|---|---|---|---|
+| Claude Haiku 5.5 | NVIDIA Auto Ontology | 57.6% | 67.1% | 54.9% | 50.0% | 5.3 s | $1.30 |
+|  | ValuePulse | **63.3%** | 70.7% | 61.4% | 57.3% | 7.3 s | $0.84 SQL + answer · $1.09 with chart, title, icon |
+| gpt-6-luna | NVIDIA Auto Ontology | 58.8% | 68.6% | 56.2% | 51.0% | 4.3 s | $0.21 |
+|  | ValuePulse | **66.5%** | 80.0% | 62.2% | 57.3% | 5.2 s | $1.07 SQL + answer · $1.17 with chart, title, icon |
+| Claude Sonnet 5.5 | NVIDIA Auto Ontology | **62.5%** | 81.4% | 54.9% | 53.1% | 4.0 s | $16.29 |
+|  | ValuePulse | 60.6% | 77.1% | 56.7% | 45.8% | 4.3 s | $8.54 SQL + answer · $11.61 with chart, title, icon |
+
+- **Times** are medians per question to the full answer. ValuePulse shows its table and SQL first, then fills in the summary and chart.
+- **Cost** is the model calls made while answering; ontology building isn't included.
+  - Auto Ontology sends far fewer tokens to gpt-6-luna than to the Claude models.
+  - ValuePulse's schema and rules are served from the prompt cache on the Claude models.
+
+### How the score is computed
+
+- **The question set.** Mini-Dev is BIRD's 500-question evaluation set. This is the original release (Hugging Face `birdsql/bird_mini_dev`, `archive/bird_mini_dev_2025-07-04`). The 31 `california_schools` questions are left out: there is no ValuePulse product for that database yet.
+- **Scoring.** BIRD's official execution accuracy: the predicted SQL's rows, as a set, must equal the reference SQL's rows. Reference rows come from BIRD's SQLite databases; predictions run on identical Postgres copies.
+- **Paired comparison.** Both tools answered the same questions, so the difference is computed per question, with a 5,000-sample bootstrap for the 95% confidence interval.
+- **Files.** Per-question results are in `results/minidev/`: `valuepulse_<model>.jsonl` and `auto_ontology_<model>.jsonl`, with `haiku`, `luna` or `sonnet` as the model. Summaries are in `summary_<model>.json`. `valuepulse_haiku_before_speed.jsonl` and `valuepulse_haiku_no_judge.jsonl` are earlier ValuePulse versions on Haiku.
 
 ## Other question sets (all Claude Haiku 5.5 unless noted)
 
@@ -40,11 +55,11 @@ ValuePulse leads on the two small models. On Claude Sonnet 5.5 the difference is
 | Moderate + challenging, **Claude Sonnet 5.5** | 158 | 62.7% | 57.6% | first version |
 | Moderate + challenging, gpt-6.1-terra | 158 | 57.0% | 50.0% | first version |
 
-ValuePulse's engine changed during the study, so each row names the version it was measured with. The Mini-Dev headline is the final version.
+ValuePulse's engine changed during the study, so each row names the version it was measured with. The Mini-Dev results above are the final version.
 
 ## What changed in ValuePulse's engine
 
-Measured along the way, in order:
+Developed and measured on Claude Haiku 5.5 along the way, in order:
 
 1. **A bug fix.** The schema sent to the model stopped at 60 columns, and the catalog listed columns in reverse-alphabetical order, so wide tables (BIRD's `cards` has 74) lost every column from a to e.
 2. **Two different first candidates** (one literal, one that reasons about grain first). A third, deciding query is written only when they disagree. Fresh-200: 68.0% → 70.0%, with 19% lower cost. Writing the decider with Sonnet instead of Haiku didn't help (69.5%) and cost 60% more.
@@ -63,15 +78,27 @@ The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal
 ## Setup
 
 - **Auto Ontology**: [https://github.com/NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) at commit [`9423010`](https://github.com/NVIDIA/auto-ontology/commit/9423010d103e55effff6603d09630af3b8ec5df2), run locally with Docker Compose.
-  - All model calls go to Claude Haiku 5.5 through a small OpenAI-compatible gateway (`harness/gateway.py`), which also logs token usage.
+  - All of its model calls go through a small OpenAI-compatible gateway (`harness/gateway.py`), which forwards them and logs token usage.
+    - Claude models are reached through Anthropic's OpenAI-compatible endpoint.
+    - gpt-6-luna goes to OpenAI with reasoning set to `none`.
   - Embeddings and reranking use local `bge-base-en-v1.5` / `bge-reranker-base`, not NVIDIA's hosted Nemotron models.
   - `SEMANTIC_COMPILATION_ENABLED=false`.
 - **ValuePulse**: [https://github.com/ygudeta/valuepulse.ai](https://github.com/ygudeta/valuepulse.ai) (Apache-2.0), run locally. The engine measured here is on `main` (merged in [#5](https://github.com/ygudeta/valuepulse.ai/pull/5), [#6](https://github.com/ygudeta/valuepulse.ai/pull/6) and [#7](https://github.com/ygudeta/valuepulse.ai/pull/7)).
   - Each database is a "360" data product; ValuePulse builds its ontology automatically.
-  - Every AI component is routed to Claude Haiku 5.5, with Anthropic effort set to `medium`.
-  - Token usage is read from its own AI usage records, with cache reads and writes priced separately.
-- **Prices** (per million tokens), Claude Haiku 5.5: input $0.10, output $0.50, cache write $0.125, cache read $0.01.
-- **Both tools** get the question plus BIRD's evidence hint. Each tool built its ontology before the run; ontology build cost is not included.
+  - In each run, every AI component is routed to that run's model.
+    - Claude models go through Anthropic's SDK, with effort set to `medium`.
+    - gpt-6-luna goes through the same gateway, with reasoning set to `none`.
+  - Token usage is read from its own AI usage records. Cache reads and writes are priced separately.
+- **Prices** (per million tokens):
+
+  | Model | Input | Output | Cache write | Cache read |
+  |---|---|---|---|---|
+  | Claude Haiku 5.5 | $0.10 | $0.50 | $0.125 | $0.01 |
+  | gpt-6-luna | $0.10 | $0.50 | — | $0.01 (cached input) |
+  | Claude Sonnet 5.5 | $2.00 | $10.00 | $2.50 | $0.20 |
+
+- **Both tools** get the question plus BIRD's evidence hint. Each tool built its ontology before the runs.
+- **The video's live scenes** (the ontology graphs and the side-by-side question) use Claude Haiku 5.5.
 
 ## Reproduce
 
@@ -79,12 +106,13 @@ The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal
 2. Load the BIRD SQLite databases into Postgres (one database per BIRD database), and point both tools at them.
 3. Build the answer keys: `harness/make_minidev.py` (set `MINIDEV_JSON` and `BIRD_DB_DIR`).
 4. Run each tool: `SPLIT=… GOLD=… python harness/run_bird.py ao|vp out.jsonl [ids]`.
-5. Summarize with `harness/final.py`. Older sets use `harness/compare_fresh.py`, `pool.py` and `hard.py`.
+5. Summarize each model with `MODEL=haiku|luna|sonnet VP_FILE=… AO_FILE=… T0=… T1=… python harness/final_model.py`. Older sets use `harness/compare_fresh.py`, `pool.py` and `hard.py`.
 
 ## Caveats
 
 - The author builds ValuePulse. Everything needed to check the numbers is in this repository.
-- One run per setup on Mini-Dev; repeat runs elsewhere in this study moved 2–5 points.
+- One run per model on Mini-Dev; repeat runs elsewhere in this study moved 2–5 points.
+- For gpt-6-luna and Claude Sonnet 5.5, both tools ran at the same time (same API load). The two Haiku runs were at different times, so compare their speeds with care.
 - ValuePulse's engine was improved on other BIRD dev questions, 127 of which overlap Mini-Dev.
 
 ## Licenses
