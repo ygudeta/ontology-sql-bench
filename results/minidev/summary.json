@@ -3,26 +3,26 @@
  "set": "BIRD Mini-Dev (original, 2025-07-04 archive), all databases except california_schools",
  "model": "Claude Haiku 5.5",
  "vp": {
-  "ex": 61.8,
-  "simple": 67.9,
+  "ex": 63.3,
+  "simple": 70.7,
   "moderate": 61.4,
-  "challenging": 54.2,
-  "median_s": 11.9,
+  "challenging": 57.3,
+  "median_s": 7.3,
   "sql": {
-   "calls": 2191,
-   "inp": 1244989,
-   "out": 1088076,
-   "cache_read": 11708828,
-   "cache_write": 476202,
-   "cost": 0.85
+   "calls": 2177,
+   "inp": 1239333,
+   "out": 1074884,
+   "cache_read": 11556600,
+   "cache_write": 466250,
+   "cost": 0.84
   },
   "all": {
-   "calls": 3921,
-   "inp": 5844404,
-   "out": 1610750,
-   "cache_read": 11708828,
-   "cache_write": 476202,
-   "cost": 1.57
+   "calls": 3048,
+   "inp": 2534696,
+   "out": 1321828,
+   "cache_read": 11556600,
+   "cache_write": 466250,
+   "cost": 1.09
   }
  },
  "ao": {
@@ -44,10 +44,10 @@
   "challenging": 96
  },
  "paired": {
-  "diff": 4.3,
-  "lo": 0.4,
-  "hi": 8.1,
-  "only_vp": 51,
-  "only_ao": 31
+  "diff": 5.8,
+  "lo": 2.1,
+  "hi": 9.6,
+  "only_vp": 54,
+  "only_ao": 27
  }
 }

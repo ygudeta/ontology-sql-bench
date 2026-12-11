@@ -2,7 +2,7 @@
 
 [![Both ontology graphs and the same question side by side in real time, then the results](docs/demo.gif)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)
 
-**▶ [Download the full video (2:22, MP4)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4)**: both tools' ontology graphs, the same question asked in each at the same moment, then the numbers.
+**▶ Videos:** [full (1:56)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev.mp4) · [narrated, with subtitles (2:14)](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev-narrated.mp4) · [1-minute cut](https://github.com/ygudeta/ontology-sql-bench/releases/download/v1.0/auto-ontology-vs-valuepulse-minidev-short.mp4): both tools' ontology graphs, the same question asked in each at the same moment, then the numbers.
 
 Two open-source tools, [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology) and [ValuePulse](https://github.com/ygudeta/valuepulse.ai), that build an ontology over a database and answer questions with SQL, run on the same BIRD
 questions, the same Postgres copies of the databases and the same model (Claude Haiku 5.5). Every question ID, the SQL
@@ -12,11 +12,11 @@ each tool wrote, its score, its time and its token count are in `results/`.
 
 | | Exact match | Simple (140) | Moderate (233) | Challenging (96) | Median time | Cost for 469 |
 |---|---|---|---|---|---|---|
-| **ValuePulse** | **61.8%** | 67.9% | 61.4% | 54.2% | 11.9 s | $0.85 (SQL + answer) · $1.57 with chart, title, icon |
+| **ValuePulse** | **63.3%** | 70.7% | 61.4% | 57.3% | 7.3 s | $0.84 (SQL + answer) · $1.09 with chart, title, icon |
 | NVIDIA Auto Ontology | 57.6% | 67.1% | 54.9% | 50.0% | 5.3 s | $1.30 |
 
-- Same 469 questions, paired: ValuePulse **+4.3 points** (95% bootstrap CI +0.4 to +8.1). ValuePulse alone answered 51 questions correctly, Auto Ontology alone 31.
-- Times are medians per question and depend on the API's load at the time. ValuePulse's time also includes choosing a chart and saving the thread.
+- Same 469 questions, paired: ValuePulse **+5.8 points** (95% bootstrap CI +2.1 to +9.6). ValuePulse alone answered 54 questions correctly, Auto Ontology alone 27.
+- Times are medians per question to the full answer and depend on the API's load at the time. ValuePulse shows its table and SQL first and saves the thread in the background.
 - Mini-Dev is BIRD's 500-question evaluation set; this is the original release (Hugging Face `birdsql/bird_mini_dev`, `archive/bird_mini_dev_2025-07-04`). The 31 `california_schools` questions are left out: there is no ValuePulse product for that database yet.
 - Scoring is BIRD's official execution accuracy: the predicted SQL's rows, as a set, equal the reference SQL's rows. Reference rows come from BIRD's SQLite databases; predictions run on identical Postgres copies.
 
@@ -46,6 +46,7 @@ Measured along the way, in order:
    - On the 127 Mini-Dev questions that overlap the 400-question set: first version 61.4% → 67.7%.
 4. **Prompt caching** of the schema and rules. The SQL engine's cost on Mini-Dev dropped from about $5 to $0.85; 87% of its input tokens came from the cache.
 5. **Two more candidates and a judge when the first two disagree.** This made no measurable difference: 61.8% vs 62.9% without it, on the same 469 questions (single runs).
+6. **Answers sooner.** The engine starts while the question is routed, the table and SQL are shown first, the summary and chart are written in parallel (no chart for results without a measure), and the thread is saved in the background. Median time to the full answer on Mini-Dev: 11.9 s → 7.3 s, at 63.3% vs 61.8% before (single runs).
 
 The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal checks), Agentar-Scale-SQL (n-gram value matching) and DeepEye-SQL (checks with targeted fixes).
 
@@ -55,7 +56,7 @@ The ideas in 3 come from the published BIRD leaders: AskData (profiling, literal
   - All model calls go to Claude Haiku 5.5 through a small OpenAI-compatible gateway (`harness/gateway.py`), which also logs token usage.
   - Embeddings and reranking use local `bge-base-en-v1.5` / `bge-reranker-base`, not NVIDIA's hosted Nemotron models.
   - `SEMANTIC_COMPILATION_ENABLED=false`.
-- **ValuePulse**: [https://github.com/ygudeta/valuepulse.ai](https://github.com/ygudeta/valuepulse.ai) (Apache-2.0), run locally. The engine measured here is on `main` (merged in [#5](https://github.com/ygudeta/valuepulse.ai/pull/5) and [#6](https://github.com/ygudeta/valuepulse.ai/pull/6)).
+- **ValuePulse**: [https://github.com/ygudeta/valuepulse.ai](https://github.com/ygudeta/valuepulse.ai) (Apache-2.0), run locally. The engine measured here is on `main` (merged in [#5](https://github.com/ygudeta/valuepulse.ai/pull/5), [#6](https://github.com/ygudeta/valuepulse.ai/pull/6) and [#7](https://github.com/ygudeta/valuepulse.ai/pull/7)).
   - Each database is a "360" data product; ValuePulse builds its ontology automatically.
   - Every AI component is routed to Claude Haiku 5.5, with Anthropic effort set to `medium`.
   - Token usage is read from its own AI usage records, with cache reads and writes priced separately.
